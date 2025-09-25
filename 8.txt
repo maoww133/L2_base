@@ -1,0 +1,14 @@
+function expandedForm(num) {
+  let digits =num.toString().split('');
+  let result=[];
+  
+  for(let i=0;i<digits.length; i++) {
+    let digit= parseInt(digits[i]);
+    if (digit !==0) {
+      let value = digit* Math.pow(10, digits.length-1-i);
+      result.push(value);
+    }
+  }
+  
+  return result.join(' + ');
+}

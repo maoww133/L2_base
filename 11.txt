@@ -1,0 +1,6 @@
+function domainName(url){
+  let cleanUrl=url.replace('http://', '').replace('https://', '').replace('www.', '');
+  let parts =cleanUrl.split(/[\/?]/);
+  let domain=parts[0].split('.')[0];
+  return domain;
+}

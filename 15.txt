@@ -1,0 +1,23 @@
+function howManyTimes(time1,time2){
+  let start =new Date(time1);
+  let end= new Date(time2);
+  let strikes=0;
+  let current=new Date(start);
+  
+  while(current< end) {
+    if(current.getMinutes() === 0 && current.getSeconds()=== 0) {
+      let hour=current.getHours() % 12 || 12;
+      for(let i = 0;i < hour && current < end;i++) {
+        strikes++;
+        current.setSeconds(current.getSeconds()+ 1);
+      }
+    } else if(current.getMinutes() ===30 && current.getSeconds() ===0) {
+      strikes++;
+      current.setSeconds(current.getSeconds()+1);
+    } else {
+      current.setSeconds(current.getSeconds()+1);
+    }
+  }
+  
+  return strikes;
+}

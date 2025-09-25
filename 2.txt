@@ -1,0 +1,17 @@
+function ipv4Parser(ip, mask){
+  let ipParts = ip.split('.').map(Number);
+  let maskParts = mask.split('.').map(Number);
+  
+  let networkBlock=[];
+  let hostldentifier=[];
+  
+  for(let i=0;i<4;i++){
+    networkBlock.push(ipParts[i] & maskParts[i]);
+    hostldentifier.push(ipParts[i] & (~maskParts[i] & 255));
+  }
+  
+  return[
+    networkBlock.join('.'),
+    hostldentifier.join('.')
+  ];
+}
